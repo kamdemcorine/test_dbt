@@ -1,0 +1,100 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: "Commandes clients nettoyées depuis table_orders"
+    columns:
+      - name: order_id
+        description: "Clé primaire de la commande"
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "Référence au client"
+        tests:
+          - not_null
+
+  - name: stg_order_items
+    description: "Lignes de commandes nettoyées depuis table_order_items"
+    columns:
+      - name: order_item_id
+        description: "Clé primaire de la ligne"
+        tests:
+          - unique
+          - not_null
+      - name: order_id
+        tests:
+          - not_null
+      - name: product_id
+        tests:
+          - not_null
+
+  - name: stg_customers
+    description: "Clients nettoyés depuis table_customers"
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+      - name: email
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_product
+    description: "Produits nettoyés depuis table_products"
+    columns:
+      - name: product_id
+        tests:
+          - unique
+          - not_null
+      - name: name
+        tests:
+          - not_null
+
+  - name: stg_categories
+    description: "Catégories de produits"
+    columns:
+      - name: category_id
+        tests:
+          - not_null
+
+  - name: stg_suppliers
+    description: "Fournisseurs nettoyés"
+    columns:
+      - name: supplier_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_store
+    description: "Magasins nettoyés"
+    columns:
+      - name: store_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_inventory
+    description: "Stock par produit et par magasin"
+    columns:
+      - name: store_id
+        tests: 
+          - not_null
+      - name: product_id
+        tests:
+          - not_null
+       
+
+  - name: stg_product_suppliers
+    description: "Association produits et fournisseurs"
+
+  - name: stg_product_infos
+    description: "Informations complémentaires produits"
+   
+  - name: stg_orderdetails
+    description: "Historique des événements sur les commandes"
+    columns:
+      - name: order_id
+        tests:
+          - not_null

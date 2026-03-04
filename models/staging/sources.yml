@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: public
+    schema: public
+    tables:
+      - name: h_orderdetails
+      - name: product_infos
+      - name: table_categories
+      - name: table_customers
+      - name: table_inventory
+      - name: table_order_items
+      - name: table_orders
+      - name: table_product_suppliers
+      - name: table_products
+      - name: table_store
+      - name: table_suppliers

@@ -1,0 +1,17 @@
+
+notepad .gitignore
+```
+
+Collez :
+```
+# dbt
+target/
+dbt_packages/
+logs/
+
+# Credentials - NE JAMAIS versionner
+profiles.yml
+
+# OS
+.DS_Store
+Thumbs.db
